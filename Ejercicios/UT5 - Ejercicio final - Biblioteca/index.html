@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Gestión de biblioteca personal</title>
+        <link rel="stylesheet" href="estilo-ejercicios.css">
+    </head>
+    <body>
+        <div id="ejercicio-contenedor">
+            <div id="cabecera">
+                <h1>Gestión de una biblioteca personal</h1>
+                <p>Registra, consulta y administra tu colección de libros.</p>
+            </div>
+
+            <div class="bloque" aria-labelledby="titulo-formulario">
+                <h2 id="titulo-formulario">Registro de libros</h2>
+                <form id="form-libro" novalidate>
+                    <div>
+                        <label for="titulo">Título:</label>
+                        <input
+                            type="text"
+                            id="titulo"
+                            name="titulo"
+                            autocomplete="off"
+                            aria-describedby="error-titulo"
+                            required
+                        >
+                        <span class="mensaje-error" id="error-titulo" aria-live="polite"></span>
+                    </div>
+
+                    <div>
+                        <label for="autor">Autor:</label>
+                        <input
+                            type="text"
+                            id="autor"
+                            name="autor"
+                            autocomplete="name"
+                            aria-describedby="error-autor"
+                            required
+                        >
+                        <span class="mensaje-error" id="error-autor" aria-live="polite"></span>
+                    </div>
+
+                    <div>
+                        <label for="isbn">ISBN:</label>
+                        <input
+                            type="text"
+                            id="isbn"
+                            name="isbn"
+                            inputmode="numeric"
+                            autocomplete="off"
+                            aria-describedby="ayuda-isbn error-isbn"
+                            required
+                        >
+                        <small id="ayuda-isbn" class="texto-ayuda">ISBN-13 de 13 cifras que comience por 978 o 979.</small>
+                        <span class="mensaje-error" id="error-isbn" aria-live="polite"></span>
+                    </div>
+
+                    <div>
+                        <label for="anio">Año de publicación:</label>
+                        <input
+                            type="number"
+                            id="anio"
+                            name="anio"
+                            min="0"
+                            step="1"
+                            aria-describedby="error-anio"
+                            required
+                        >
+                        <span class="mensaje-error" id="error-anio" aria-live="polite"></span>
+                    </div>
+
+                    <div>
+                        <label for="genero">Género:</label>
+                        <select id="genero" name="genero" aria-describedby="error-genero" required>
+                            <option value="">-- Selecciona un género --</option>
+                            <option value="Novela">Novela</option>
+                            <option value="Ciencia ficción">Ciencia ficción</option>
+                            <option value="Misterio">Misterio</option>
+                            <option value="Otros">Otros</option>
+                            <option value="Fantasía">Fantasía</option>
+                            <option value="Tecnología">Tecnología</option>
+                        </select>
+                        <span class="mensaje-error" id="error-genero" aria-live="polite"></span>
+                    </div>
+
+                    <div class="campo-checkbox">
+                        <input type="checkbox" id="leido" name="leido">
+                        <label for="leido">Ya he leído este libro</label>
+                    </div>
+
+                    <div class="acciones-formulario">
+                        <button type="submit" id="btn-guardar">Registrar libro</button>
+                        <button type="reset" id="btn-limpiar">Limpiar formulario</button>
+                    </div>
+                    <p id="mensaje-formulario" class="mensaje-formulario" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+
+            <div id="controles-libros" class="bloque" aria-labelledby="titulo-controles">
+                <h2 id="titulo-controles">Búsqueda, filtros y ordenación</h2>
+                <div class="rejilla-controles">
+                    <div>
+                        <label for="buscar-libro">Buscar por título o autor:</label>
+                        <input
+                            type="search"
+                            id="buscar-libro"
+                            name="buscarLibro"
+                            placeholder="Escribe un título o autor"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="filtro-genero">Filtrar por género:</label>
+                        <select id="filtro-genero" name="filtroGenero">
+                            <option value="">Todos los géneros</option>
+                            <option value="Novela">Novela</option>
+                            <option value="Ciencia ficción">Ciencia ficción</option>
+                            <option value="Misterio">Misterio</option>
+                            <option value="Otros">Otros</option>
+                            <option value="Fantasía">Fantasía</option>
+                            <option value="Tecnología">Tecnología</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="filtro-lectura">Filtrar por lectura:</label>
+                        <select id="filtro-lectura" name="filtroLectura">
+                            <option value="todos">Todos los libros</option>
+                            <option value="SI">Libros leídos</option>
+                            <option value="NO">Lectura pendiente</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="orden-campo">Ordenar por:</label>
+                        <select id="orden-campo" name="ordenCampo">
+                            <option value="titulo">Título</option>
+                            <option value="autor">Autor</option>
+                            <option value="anio">Año de publicación</option>
+                            <option value="genero">Género</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="acciones-controles">
+                    <button type="button" id="btn-restablecer" class="boton-secundario">
+                        Restablecer colección inicial
+                    </button>
+                </div>
+            </div>
+
+            <div id="lista-libros" class="bloque" aria-labelledby="titulo-listado">
+                <h2 id="titulo-listado">Libros registrados</h2>
+                <div class="tabla-contenedor">
+                    <table id="tabla-libros">
+                        <thead>
+                            <tr>
+                                <th scope="col">Título</th>
+                                <th scope="col">Autor</th>
+                                <th scope="col">ISBN</th>
+                                <th scope="col">Año</th>
+                                <th scope="col">Género</th>
+                                <th scope="col">Leído</th>
+                                <th scope="col">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cuerpo-tabla-libros"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="estadisticas" class="bloque" aria-labelledby="titulo-estadisticas">
+                <h2 id="titulo-estadisticas">Estadísticas de la biblioteca</h2>
+
+                <div class="rejilla-estadisticas">
+                    <div class="panel-estadistica">
+                        <h3>Resumen general</h3>
+                        <p>Total de libros: <strong id="total-libros">0</strong></p>
+                        <p>Año medio de publicación: <strong id="anio-medio">0</strong></p>
+                        <p>Libro más antiguo: <strong id="libro-mas-antiguo">—</strong></p>
+                        <p>Libro más reciente: <strong id="libro-mas-reciente">—</strong></p>
+                    </div>
+
+                    <div class="panel-estadistica">
+                        <h3>Libros por género</h3>
+                        <ul>
+                            <li>Novela: <strong id="total-novela">0</strong></li>
+                            <li>Ciencia ficción: <strong id="total-ciencia-ficcion">0</strong></li>
+                            <li>Misterio: <strong id="total-misterio">0</strong></li>
+                            <li>Otros: <strong id="total-otros">0</strong></li>
+                            <li>Fantasía: <strong id="total-fantasia">0</strong></li>
+                            <li>Tecnología: <strong id="total-tecnologia">0</strong></li>
+                        </ul>
+                    </div>
+
+                    <div class="panel-estadistica">
+                        <h3>Estado de lectura</h3>
+                        <p>Libros leídos: <strong id="libros-leidos">0</strong></p>
+                        <p>Lectura pendiente: <strong id="libros-pendientes">0</strong></p>
+                        <p>Porcentaje leído: <strong id="porcentaje-leidos">0 %</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script type="module" src="app.js"></script>
+    </body>
+</html>
